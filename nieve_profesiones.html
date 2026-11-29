@@ -758,9 +758,9 @@ svg{display:block}
    TUS DATOS · Isla de Nieve: Profesiones
    De a poco, 3 corazones, voz Puck. ~30 % repasa Lugares (Vocabulario 3).
    ===================================================================== */
-const URL_MAPA = "go:mapanieve";
-const URL_SIGUIENTE = "";
-const AURA_EST = { 3:35, 2:25, 1:15 };   // Aura según las estrellas (solo se paga lo que falte)
+const URL_MAPA = "go:mapaa1";
+const URL_SIGUIENTE = "go:nieve_cuerpo";
+const AURA_EST = { 3:25, 2:15, 1:5 };   // Aura según las estrellas (solo se paga lo que falte)
 const AURA_NIVEL_ANT = 35;               // 3 estrellas = 35 · 2 = 25 · 1 = 15 (AURA_EST)
 const DIAGNOSTICO = true;
 const APRENDE = false;               // false = con los 3 corazones
@@ -786,10 +786,12 @@ const PLAN = [
   { t:"nueva",    pj:"alegre",  ob:"pr_granjero", en:"farmer", es:"el granjero / la granjera", tip:"<b>farmer</b> = granjero(a). Trabaja en la granja.", ej:"She is a farmer.", ejEs:"Ella es granjera." },
   { t:"habla",    pj:"pienso",  ob:["pr_profe", "lu_escuela"], en:"The teacher is in the school.", pista:["school", "escuela"], ops:["El profesor está en la escuela.", "El profesor está en el parque.", "La escuela es grande."], nota:"Repaso de Lugares: school = escuela" },
   { t:"frase",    ob:"pr_cocinero", en:"cook", antes:"He is a", es:"Él es <b>cocinero</b>." },
+  { t:"completa", pj:"pienso",  ob:"lu_biblio",   en:"The teacher is in the ___.", es:"El profesor está en la biblioteca.", ok:"library", ops:["library", "bathroom", "bank"], nota:"Repaso de Lugares: library = biblioteca" },
   { t:"parejas",  pares:[["doctor", "médico"], ["teacher", "profesor"], ["cook", "cocinero"], ["farmer", "granjero"], ["park", "parque"]] },
   { t:"nueva",    pj:"cool",    ob:"pr_policia",  en:"police officer", es:"el / la policía", tip:"<b>police officer</b> = policía (son dos palabras)", ej:"He is a police officer.", ejEs:"Él es policía." },
   { t:"nueva",    pj:"sorpresa", ob:"pr_bombero", en:"firefighter", es:"el bombero / la bombera", tip:"<b>firefighter</b> = bombero(a). <b>fire</b> = fuego", ej:"She is a firefighter.", ejEs:"Ella es bombera." },
   { t:"frase",    ob:"pr_bombero", en:"firefighter", antes:"He is a", es:"Él es <b>bombero</b>." },
+  { t:"escucha",  pj:"pienso",  en:"The library is next to the school.", es:"La biblioteca está al lado de la escuela.", nota:"Repaso de Lugares" },
   { t:"completa", pj:"pienso",  ob:"lu_banco",    en:"The police officer is next to the ___.", es:"El policía está al lado del banco.", ok:"bank", ops:["bank", "store", "school"], nota:"Repaso de Lugares: bank = banco" },
   { t:"charla",   msgs:[["el", "What is your job?", "¿En qué trabajas?"], ["yo", "I am a teacher.", "Soy profesor."], ["el", "Where is your school?", "¿Dónde está tu escuela?"], ["yo", "It is next to the park.", "Está al lado del parque."]] },
   { t:"frase",    ob:"pr_policia", en:"police officer", antes:"He is a", es:"Él es <b>policía</b>." },
@@ -883,8 +885,10 @@ function finalHTML(d) {
   const msg = d.msg ? '<p class="ya">' + esc(d.msg) + '</p>' : "";
   const rep = d.rep ? '<div class="rep"><h3>' + esc(d.repT || "REPASA ESTAS PALABRAS") + '</h3>' + d.rep + '</div>' : "";
   const cab = d.gano ? '<div class="medw"><div class="cinta"><i></i><i></i></div><div class="med">' + sprite("copa", 96) + '</div></div>' : '<div class="medw">' + dibujar(ACC.triste, "") + '</div>';
-  const sig = URL_SIGUIENTE ? '<a class="g-btn main" href="' + URL_SIGUIENTE + '">Siguiente nivel ▶</a>' : '<a class="g-btn main" href="' + URL_MAPA + '">Volver al mapa</a>';
-  const btns = d.gano ? sig + '<button type="button" class="g-btn alt" id="fmOtra">Practicar otra vez</button>'
+  /* FIN_BOTONES (17 nov 2026) */
+  const sig = URL_SIGUIENTE ? '<a class="g-btn main" href="' + URL_SIGUIENTE + '">Siguiente nivel</a><a class="g-btn alt" href="' + URL_MAPA + '">Mapa</a>'
+    : '<a class="g-btn main" href="' + URL_MAPA + '">Volver al mapa</a><button type="button" class="g-btn alt" id="fmOtra">Practicar otra vez</button>';
+  const btns = d.gano ? sig
     : '<button type="button" class="g-btn main" id="fmOtra">Intentar de nuevo ▶</button><a class="g-btn alt" href="' + URL_MAPA + '">Mapa</a>';
   return '<section class="f2' + (d.gano ? "" : " perdio") + '"><div class="rayos"></div>' + cab + '<div class="est">' + estr + '</div><h2>' + esc(d.titulo) + '</h2>' +
     '<div class="chips"><span><b>' + esc(d.n1) + '</b> ' + esc(d.t1) + '</span><span><b>' + d.est + '</b> estrellas</span></div>' + aura + msg + rep +

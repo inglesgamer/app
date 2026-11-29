@@ -757,9 +757,9 @@ svg{display:block}
    TUS DATOS · Isla de Nieve: Situaciones reales (frases para el día a día)
    De a poco, 3 corazones, voz Puck. ~30 % repasa Futuro (will, tomorrow).
    ===================================================================== */
-const URL_MAPA = "go:mapanieve";
-const URL_SIGUIENTE = "";
-const AURA_EST = { 3:35, 2:25, 1:15 };   // Aura según las estrellas (solo se paga lo que falte)
+const URL_MAPA = "go:mapaa1";
+const URL_SIGUIENTE = "go:nieve_repaso2";
+const AURA_EST = { 3:25, 2:15, 1:5 };   // Aura según las estrellas (solo se paga lo que falte)
 const AURA_NIVEL_ANT = 35;               // 3 estrellas = 35 · 2 = 25 · 1 = 15 (AURA_EST)
 const DIAGNOSTICO = true;
 const APRENDE = false;               // false = con los 3 corazones
@@ -781,6 +781,7 @@ const PLAN = [
   { t:"nueva",    pj:"hambre",  ob:"te",       en:"Can I have…, please?", es:"¿Me das…, por favor?", tip:"Para pedir algo: <b>Can I have</b> + cosa + <b>please</b>?", ej:"Can I have tea, please?", ejEs:"¿Me das té, por favor?" },
   { t:"habla",    pj:"hambre",  ob:"te",       en:"Can I have tea, please?", pista:["please", "por favor"], ops:["¿Me das té, por favor?", "¿Tienes té?", "Quiero leche."] },
   { t:"completa", pj:"hambre",  ob:"pan",      en:"Can I have bread, ___?", es:"¿Me das pan, por favor?", ok:"please", ops:["please", "thank you", "yes"], nota:"please = por favor" },
+  { t:"habla",    pj:"alegre",  ob:"f_sol",     en:"I will go to the park.", ops:["Iré al parque.", "Voy al parque.", "Fui al parque."], nota:"Repaso de Futuro: I will go = iré" },
   { t:"nueva",    pj:"pulgar",  ob:"te",       en:"Here you go.", es:"Aquí tienes.", tip:"<b>Here you go</b> = Aquí tienes. Se dice cuando le das algo a alguien.", ej:"Here you go. Your tea.", ejEs:"Aquí tienes. Tu té." },
   { t:"nueva",    pj:"amor",    ob:"g_amor",   en:"Thank you", es:"gracias", tip:"Cuando te dan algo: <b>Thank you!</b>", ej:"Thank you!", ejEs:"¡Gracias!" },
   { t:"completa", pj:"amor",    ob:"te",       en:"Here you go. — ___ you!", es:"Aquí tienes. — ¡Gracias!", ok:"Thank", ops:["Thank", "Please", "Where"], nota:"Thank you = gracias" },
@@ -790,8 +791,10 @@ const PLAN = [
   { t:"habla",    pj:"ups",     ob:"g_ups",    en:"Can you help me?", pista:["help", "ayudar"], ops:["¿Me puedes ayudar?", "¿Te ayudo?", "No puedo."] },
   { t:"nueva",    pj:"pienso",  ob:"hat",      en:"Where is…?", es:"¿Dónde está…?", tip:"Para buscar algo: <b>Where is</b> + cosa?", ej:"Where is my hat?", ejEs:"¿Dónde está mi gorro?" },
   { t:"completa", pj:"pienso",  ob:"hat",      en:"___ is my hat?", es:"¿Dónde está mi gorro?", ok:"Where", ops:["Where", "Can", "Thank"], nota:"Where = dónde" },
+  { t:"completa", pj:"pienso",  ob:"g_pienso",  en:"I ___ be late.", es:"No llegaré tarde.", ok:"won't", ops:["won't", "will", "am"], nota:"Repaso de Futuro: won't = no (en futuro)" },
   { t:"traduce",  pj:"saludo",  ob:"f_sol",    es:"Te ayudaré mañana.", en:"I will help you tomorrow", extra:["can", "me"], nota:"Repaso de Futuro: will help = ayudaré" },
   { t:"nueva",    pj:"pienso",  ob:"g_pienso", en:"How much is it?", es:"¿Cuánto cuesta?", tip:"En la tienda: <b>How much is it?</b> = ¿Cuánto cuesta?", ej:"How much is it?", ejEs:"¿Cuánto cuesta?" },
+  { t:"escucha",  pj:"sorpresa",                 en:"It will snow tomorrow.", es:"Mañana va a nevar.", nota:"Repaso de Futuro" },
   { t:"charla",   msgs:[["el", "Hello! Can I help you?", "¡Hola! ¿Te puedo ayudar?"], ["yo", "Can I have tea, please?", "¿Me das té, por favor?"], ["el", "Here you go.", "Aquí tienes."]] },
   { t:"parejas",  pares:[["please", "por favor"], ["thank you", "gracias"], ["here you go", "aquí tienes"], ["where", "dónde"], ["help", "ayudar"]] },
   { t:"completa", pj:"hambre",  ob:"f_pan",    en:"Can I have bread? I will ___ it tomorrow.", es:"¿Me das pan? Me lo comeré mañana.", ok:"eat", ops:["eat", "sleep", "drink"], nota:"Repaso de Futuro: will eat = comeré" },
@@ -884,8 +887,10 @@ function finalHTML(d) {
   const msg = d.msg ? '<p class="ya">' + esc(d.msg) + '</p>' : "";
   const rep = d.rep ? '<div class="rep"><h3>' + esc(d.repT || "REPASA ESTAS PALABRAS") + '</h3>' + d.rep + '</div>' : "";
   const cab = d.gano ? '<div class="medw"><div class="cinta"><i></i><i></i></div><div class="med">' + sprite("copa", 96) + '</div></div>' : '<div class="medw">' + dibujar(ACC.triste, "") + '</div>';
-  const sig = URL_SIGUIENTE ? '<a class="g-btn main" href="' + URL_SIGUIENTE + '">Siguiente nivel ▶</a>' : '<a class="g-btn main" href="' + URL_MAPA + '">Volver al mapa</a>';
-  const btns = d.gano ? sig + '<button type="button" class="g-btn alt" id="fmOtra">Practicar otra vez</button>'
+  /* FIN_BOTONES (17 nov 2026) */
+  const sig = URL_SIGUIENTE ? '<a class="g-btn main" href="' + URL_SIGUIENTE + '">Siguiente nivel</a><a class="g-btn alt" href="' + URL_MAPA + '">Mapa</a>'
+    : '<a class="g-btn main" href="' + URL_MAPA + '">Volver al mapa</a><button type="button" class="g-btn alt" id="fmOtra">Practicar otra vez</button>';
+  const btns = d.gano ? sig
     : '<button type="button" class="g-btn main" id="fmOtra">Intentar de nuevo ▶</button><a class="g-btn alt" href="' + URL_MAPA + '">Mapa</a>';
   return '<section class="f2' + (d.gano ? "" : " perdio") + '"><div class="rayos"></div>' + cab + '<div class="est">' + estr + '</div><h2>' + esc(d.titulo) + '</h2>' +
     '<div class="chips"><span><b>' + esc(d.n1) + '</b> ' + esc(d.t1) + '</span><span><b>' + d.est + '</b> estrellas</span></div>' + aura + msg + rep +
