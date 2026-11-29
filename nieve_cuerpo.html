@@ -760,7 +760,7 @@ svg{display:block}
    ===================================================================== */
 const URL_MAPA = "go:mapaa1";
 const URL_SIGUIENTE = "go:nieve_clima";
-const AURA_EST = { 3:35, 2:25, 1:15 };   // Aura según las estrellas (solo se paga lo que falte)
+const AURA_EST = { 3:25, 2:15, 1:5 };   // Aura según las estrellas (solo se paga lo que falte)
 const AURA_NIVEL_ANT = 35;               // 3 estrellas = 35 · 2 = 25 · 1 = 15 (AURA_EST)
 const DIAGNOSTICO = true;
 const APRENDE = false;               // false = con los 3 corazones
@@ -781,6 +781,7 @@ const PLAN = [
   { t:"nueva",    pj:"saludo",  ob:"cu_cabeza", en:"head", es:"la cabeza", tip:"<b>head</b> = cabeza", ej:"This is my head.", ejEs:"Esta es mi cabeza." },
   { t:"nueva",    pj:"sorpresa", ob:"cu_ojo",   en:"eyes", es:"los ojos", tip:"<b>eye</b> = ojo · <b>eyes</b> = ojos", ej:"I have two eyes.", ejEs:"Tengo dos ojos." },
   { t:"completa", pj:"pienso",  ob:"cu_ojo",    en:"I have two ___.", es:"Tengo dos ojos.", ok:"eyes", ops:["eyes", "head", "nose"], nota:"eyes = ojos" },
+  { t:"habla",    pj:"sorpresa", ob:"pr_bombero", en:"She is a firefighter.", ops:["Ella es bombera.", "Ella es médica.", "Él es bombero."], nota:"Repaso de Profesiones: firefighter = bombero(a)" },
   { t:"nueva",    pj:"pienso",  ob:"cu_nariz",  en:"nose", es:"la nariz", tip:"<b>nose</b> = nariz", ej:"My nose is small.", ejEs:"Mi nariz es pequeña." },
   { t:"frase",    ob:"pr_profe", en:"teacher", antes:"She is a", es:"Ella es <b>profesora</b>." },
   { t:"nueva",    pj:"hambre",  ob:"cu_boca",   en:"mouth", es:"la boca", tip:"<b>mouth</b> = boca", ej:"I eat with my mouth.", ejEs:"Como con mi boca." },

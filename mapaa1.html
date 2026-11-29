@@ -913,7 +913,7 @@ const ISLAS = [
       ["finalf","final","Jefe de Fuego","corona","go:fuego_final"]] }
 ];
 /* niveles que todavía no existen (sale «Próximamente» y no se abre) */
-const PRONTO = /[?&]demo=1/.test(location.search) ? {} : { "go:nieve_final":1, "go:fuego_psimple":1, "go:fuego_frecuencia":1, "go:fuego_esc2":1, "go:fuego_canimp":1, "go:fuego_pcont":1, "go:fuego_pasado":1, "go:fuego_pasado2":1, "go:fuego_esc3":1, "go:fuego_final":1 };
+const PRONTO = /[?&]demo=1/.test(location.search) ? {} : { "go:fuego_psimple":1, "go:fuego_frecuencia":1, "go:fuego_esc2":1, "go:fuego_canimp":1, "go:fuego_pcont":1, "go:fuego_pasado":1, "go:fuego_pasado2":1, "go:fuego_esc3":1, "go:fuego_final":1 };
 
 const IC = (() => { const L = p => '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
  return { oido:L('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/>'),

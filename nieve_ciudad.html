@@ -829,6 +829,7 @@ const PLAN = [
   { t:"nueva",    pj:"saludo",   ob:"di_izq",    en:"left", es:"izquierda", tip:"<b>left</b> = izquierda · <b>turn left</b> = gira a la izquierda", ej:"Turn left.", ejEs:"Gira a la izquierda." },
   { t:"nueva",    pj:"saludo",   ob:"di_der",    en:"right", es:"derecha", tip:"<b>right</b> = derecha · <b>turn right</b> = gira a la derecha", ej:"Turn right.", ejEs:"Gira a la derecha." },
   { t:"completa", pj:"pienso",   ob:"di_izq",    en:"Turn ___.", es:"Gira a la izquierda.", ok:"left", ops:["left", "right", "straight"], nota:"left = izquierda" },
+  { t:"habla",    pj:"alegre",   ob:"cl_sol",    en:"It's sunny today.", ops:["Hoy está soleado.", "Hoy está nublado.", "Hoy hace frío."], nota:"Repaso del clima: sunny = soleado" },
   { t:"nueva",    pj:"alegre",   ob:"di_recto",  en:"go straight", es:"sigue derecho", tip:"<b>go straight</b> = sigue derecho", ej:"Go straight.", ejEs:"Sigue derecho." },
   { t:"frase",    ob:"di_der",   en:"right", antes:"Turn", es:"Gira a la <b>derecha</b>." },
   { t:"nueva",    pj:"pienso",   ob:"lu_bus",    en:"bus stop", es:"la parada de bus", tip:"<b>bus stop</b> = parada de bus", ej:"Where is the bus stop?", ejEs:"¿Dónde está la parada de bus?" },
@@ -837,12 +838,15 @@ const PLAN = [
   { t:"nueva",    pj:"hambre",   ob:"lu_super",  en:"supermarket", es:"el supermercado", tip:"<b>supermarket</b> = supermercado", ej:"I buy milk at the supermarket.", ejEs:"Compro leche en el supermercado." },
   { t:"nueva",    pj:"alegre",   ob:"lu_parque", en:"near", es:"cerca", tip:"<b>near</b> = cerca", ej:"The park is near.", ejEs:"El parque está cerca." },
   { t:"nueva",    pj:"sorpresa", ob:"lu_hospital", en:"far", es:"lejos", tip:"<b>far</b> = lejos (lo contrario de <b>near</b>)", ej:"The hospital is far.", ejEs:"El hospital está lejos." },
+  { t:"traduce",  pj:"ups",      ob:"cl_lluvia", es:"Hoy está lluvioso.", en:"It is rainy today", extra:["sunny", "left"], nota:"Repaso del clima: rainy = lluvioso" },
   { t:"frase",    ob:"lu_super", en:"supermarket", antes:"Go to the", es:"Ve al <b>supermercado</b>." },
   { t:"completa", pj:"pienso",   ob:"lu_banco",  en:"Excuse me, ___ is the bank?", es:"Disculpe, ¿dónde está el banco?", ok:"where", ops:["where", "what", "who"], nota:"where = dónde" },
+  { t:"completa", pj:"sorpresa", ob:"cl_nieve",  en:"It's ___. The park is far.", es:"Está nevado. El parque está lejos.", ok:"snowy", ops:["snowy", "sunny", "hot"], nota:"Repaso del clima: snowy = nevado" },
   { t:"completa", pj:"saludo",   ob:"di_der",    en:"Go straight and turn ___.", es:"Sigue derecho y gira a la derecha.", ok:"right", ops:["right", "near", "far"], nota:"right = derecha" },
   { t:"traduce",  pj:"pienso",   ob:"lu_parque", es:"Gira a la izquierda en el parque.", en:"Turn left at the park", extra:["right", "bank"] },
   { t:"frase",    ob:"lu_bus",   en:"bus stop", antes:"Where is the", despues:"?", es:"¿Dónde está la <b>parada de bus</b>?" },
   { t:"escucha",  pj:"alegre",   en:"The bus stop is near here.", es:"La parada de bus está cerca de aquí." },
+  { t:"escucha",  pj:"sorpresa", en:"It's windy today.", es:"Hoy hace viento.", nota:"Repaso del clima" },
   { t:"escucha",  pj:"pienso",   en:"It's cloudy today.", es:"Hoy está nublado.", nota:"Repaso del clima" },
   { t:"sopa",     pal:[["LEFT", "izquierda"], ["RIGHT", "derecha"], ["NEAR", "cerca"], ["STOP", "parada"]] }
 ];
