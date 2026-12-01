@@ -959,6 +959,7 @@ const AVATARES_N = 20;
 /* colores de la tarjeta de hablar (?hc=1..4) */
 const HC = [null, ["#14B8A6","#0EA5E9","#0B7285","rgba(20,184,166,.35)"], ["#22C55E","#14B8A6","#15803D","rgba(34,197,94,.35)"], ["#EC4899","#F43F5E","#9D174D","rgba(236,72,153,.35)"], ["#334155","#0F172A","#020617","rgba(148,163,184,.35)"]][+((location.search.match(/[?&]hc=(\d)/) || [])[1] || 0)];
 if (HC) ["--h1","--h2","--hs","--hg"].forEach((v, i) => document.documentElement.style.setProperty(v, HC[i]));
+const HAB_MAPA = false;   /* 1 dic 2026: el usuario quitó los niveles de hablar del mapa; ahora se habla DENTRO de los niveles */
 const HAB = ((location.search.match(/[?&]hab=([ABC])/) || [])[1]) || "B";   /* elegido: B (tarjeta) blanca/negra */
 const MIC_IC = c => '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="' + c + '"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>';
 const NOTA = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD166"><path d="M9 17V5l11-2v12"/><circle cx="6" cy="17" r="3"/><circle cx="17" cy="15" r="3"/><path d="M9 5l11-2v3L9 8z"/></svg>';
@@ -1170,7 +1171,7 @@ function pintar() {
     const L = []; let cuenta = 0, grupo = 0;
     I.N.forEach((n, i) => { L.push({ t:"n", i }); if (I.regalos.indexOf(i) > -1) L.push({ t:"a", i });
       /* HABLAR (18 nov 2026; cada 5 desde el 19 nov): un nivel de hablar cada 5 niveles, que repasa esos 5 (solo si el diseño está activo) */
-      if (HAB && k < 2 && n[1] !== "final")   /* Verano cada 5 · Nieve cada 3 (24 nov) */ { cuenta++; if (cuenta % (k ? 3 : 5) === 0 && i < I.N.length - 1) L.push({ t:"h", i, g:++grupo }); } });
+      if (HAB_MAPA && HAB && k < 2 && n[1] !== "final")   /* Verano cada 5 · Nieve cada 3 (24 nov) */ { cuenta++; if (cuenta % (k ? 3 : 5) === 0 && i < I.N.length - 1) L.push({ t:"h", i, g:++grupo }); } });
     const DY = 142, top = 400, H = top + L.length * DY + 40; z.style.height = H + "px";
     const P = L.map((e, j) => Object.assign(e, { x: XS[j % 8], y: top + j * DY }));
     /* cuál es el actual: el primer nivel abierto sin estrellas */
