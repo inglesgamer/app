@@ -863,18 +863,24 @@ body.auto .u-btn:disabled{visibility:hidden}
 .di-ent .b{color:var(--ok)}.di-ent .m{color:var(--mal);text-decoration:line-through}.di-ent .f{color:var(--gold);border-bottom:2px dashed var(--gold)}
 .di-no{display:block;margin:10px auto 0;background:none;border:0;color:var(--mu);font:800 14.5px Nunito,sans-serif;text-decoration:underline;cursor:pointer}
 .di-yo{display:block;width:100%;height:54px;margin-top:10px;border-radius:16px;border:2px solid var(--bd);background:var(--card);font:900 16px Nunito,sans-serif;cursor:pointer}
-</style><style>/* SOPA_A */
+</style><style>/* SOPA_A v2 */
 .sa-ban{margin:0 -16px 10px;padding:10px 16px;background:#FFC83D;transform:rotate(-1.2deg);display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .sa-ban span{padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.14);color:#3A2600;font-weight:900;font-size:15px;letter-spacing:.12em;transition:all .3s}
 .sa-ban span.ok{background:#1A1206;color:#FFC83D;letter-spacing:.02em}
 .sa-lw{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:2px 0 6px}.sa-lw div{text-align:center}.sa-lw b{display:block;font-size:16px;font-weight:900}.sa-lw small{font-size:12px;font-weight:700;color:var(--mu)}.sa-lw div.ok b{color:var(--ok)}
-.sa-g{position:relative;display:grid;max-width:380px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
-.sa-g .c{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-weight:900;cursor:pointer;color:var(--ink);transition:color .15s}
-.sa-g .c.sel{color:var(--on-hi)}.sa-g .c.mal{animation:shk .3s}.sa-g .c.pop{animation:saPop .35s}
-.sa-g svg.cap{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible;width:100%;height:100%}
-@keyframes saPop{50%{transform:scale(1.3)}}
+.sa-g{display:grid;width:100%;max-width:420px;margin:4px auto 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.sa-g .c{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-weight:900;cursor:pointer;color:var(--ink);transition:background .15s,color .15s}
+.sa-g .c.hl{background:color-mix(in srgb,var(--ok) 32%,transparent)}
+.sa-g .c.sel{background:var(--hi);color:var(--on-hi)}
+.sa-g .c.rL{border-top-left-radius:50%;border-bottom-left-radius:50%}.sa-g .c.rR{border-top-right-radius:50%;border-bottom-right-radius:50%}
+.sa-g .c.rT{border-top-left-radius:50%;border-top-right-radius:50%}.sa-g .c.rB{border-bottom-left-radius:50%;border-bottom-right-radius:50%}
+.sa-g .c.mal{background:color-mix(in srgb,var(--mal) 30%,transparent)}
 .sa-pj{display:flex;align-items:flex-end;gap:10px;margin-top:8px}.sa-pj>svg{width:70px;height:auto;flex:none;overflow:visible}
 .sa-glo{flex:1;margin-bottom:14px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--bd);font-weight:800;font-size:15px;line-height:1.35}.sa-glo b{color:var(--gold)}
+</style><style>/* ARMA_FRASE */
+.af-top{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 4px}
+.af-es{display:block;margin-top:6px;font-size:15px;font-weight:700;color:var(--mu)}
+.af-lin .u-ch,.af-ban .u-ch{font-size:19px}
 </style></head>
 <body>
 <div class="app" id="app">
@@ -2018,7 +2024,7 @@ pantallaIntro("Países e idiomas", "Toca los pa\u00edses en el mapa mundi y lueg
   const _textoDe = typeof textoDe === "function" ? textoDe : null;
 })();
 </script>
-<script>/* SOPA_A (1 dic 2026) */
+<script>/* SOPA_A v2 (1 dic 2026) */
 function exSopa() {
   const N = P.n || 7, W = P.pal.map(p => p[0]); let G, hall = {}, ini = null, arr = null;
   for (let intento = 0; intento < 200; intento++) {
@@ -2029,23 +2035,24 @@ function exSopa() {
       if (!puesto) { bien = false; break; } }
     if (bien) break; }
   const AB = "ACDEFGHIKLMNPRSTUWY"; G = G.map(f => f.map(v => v || AB[Math.floor(Math.random() * AB.length)]));
-  const fs = Math.round(210 / N);
+  const fs = Math.round(238 / N);
   pantalla('<p class="u-t">Encuentra las ' + W.length + ' palabras</p><div class="sa-ban" id="saBan">' + P.pal.map(p => '<span data-w="' + p[0] + '">' + "? ".repeat(p[0].length).trim() + '</span>').join("") + '</div>' +
     '<div class="sa-lw">' + P.pal.map(p => '<div data-l="' + p[0] + '"><b>' + esc(p[1]) + '</b><small>' + p[0].length + ' letras</small></div>').join("") + '</div>' +
-    '<div class="sa-g" id="sp" style="grid-template-columns:repeat(' + N + ',1fr)"><svg class="cap" id="saCap"></svg>' + G.map((f, r) => f.map((ch, c) => '<div class="c" data-r="' + r + '" data-c="' + c + '" style="font-size:' + fs + 'px">' + ch + '</div>').join("")).join("") + '</div>' +
+    '<div class="sa-g" id="sp" style="grid-template-columns:repeat(' + N + ',1fr)">' + G.map((f, r) => f.map((ch, c) => '<div class="c" data-r="' + r + '" data-c="' + c + '" style="font-size:' + fs + 'px">' + ch + '</div>').join("")).join("") + '</div>' +
     '<div class="sa-pj">' + PJ("pienso") + '<div class="sa-glo" id="saGlo">Toca la primera letra y la última, o arrastra el dedo. Van de lado o hacia abajo.</div></div>',
     () => [true, P.pal.map(p => p[0].toLowerCase() + " = " + p[1]).join(" · "), P.pal.map(p => p[0].toLowerCase()).join(", ")]);
-  const sg = $("sp"), cap = $("saCap"), cel = (r, c) => sg.querySelector('[data-r="' + r + '"][data-c="' + c + '"]');
+  const sg = $("sp"), cel = (r, c) => sg.querySelector('[data-r="' + r + '"][data-c="' + c + '"]');
   const linea = (a, b) => { if (a.r !== b.r && a.c !== b.c) return null; const o = [], n = Math.max(Math.abs(b.r - a.r), Math.abs(b.c - a.c)), dr = Math.sign(b.r - a.r), dc = Math.sign(b.c - a.c); for (let i = 0; i <= n; i++) o.push({ r:a.r + dr * i, c:a.c + dc * i }); return o; };
-  const centro = p => { const e = cel(p.r, p.c), R = sg.getBoundingClientRect(), q = e.getBoundingClientRect(); return [q.left - R.left + q.width / 2, q.top - R.top + q.height / 2, q.width]; };
-  const capsula = (L, col, op) => { const a = centro(L[0]), b = centro(L[L.length - 1]); return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + a[2] * .82 + '" stroke-linecap="round"></line>'; };
-  const pint = tmp => { let h = ""; for (const w in hall) h += capsula(hall[w], "var(--ok)", .32); if (tmp) h += capsula(tmp, "var(--hi)", 1); cap.innerHTML = h;
-    sg.querySelectorAll(".c.sel").forEach(x => x.classList.remove("sel")); if (tmp) tmp.forEach(p => cel(p.r, p.c).classList.add("sel")); };
+  const forma = (L, cls) => { const h = L.length < 2 || L[0].r === L[L.length - 1].r, ord = L.slice().sort((x, y) => h ? x.c - y.c : x.r - y.r);
+    ord.forEach((p, i) => { const e = cel(p.r, p.c); e.classList.add(cls); if (cls === "sel") e.classList.remove("rL", "rR", "rT", "rB");
+      if (L.length === 1) { e.classList.add("rL", "rR"); return; }
+      if (i === 0) e.classList.add(h ? "rL" : "rT"); if (i === ord.length - 1) e.classList.add(h ? "rR" : "rB"); }); };
+  const pint = tmp => { sg.querySelectorAll(".c").forEach(x => x.classList.remove("sel", "hl", "rL", "rR", "rT", "rB")); for (const w in hall) forma(hall[w], "hl"); if (tmp) forma(tmp, "sel"); };
   const probar = (a, b) => { const L = linea(a, b); pint(null); if (!L) { sonido("mal"); return; }
     const pa = L.map(p => G[p.r][p.c]).join(""), w = W.find(x => (x === pa || x === pa.split("").reverse().join("")) && !hall[x]);
     if (!w) { L.forEach(p => { const e = cel(p.r, p.c); e.classList.add("mal"); setTimeout(() => e.classList.remove("mal"), 400); }); sonido("mal"); return; }
     hall[w] = L; const n = Object.keys(hall).length, pp = P.pal.find(p => p[0] === w); sonido("ok", n - 1); voz(w.toLowerCase(), .9);
-    L.forEach((p, i) => setTimeout(() => cel(p.r, p.c).classList.add("pop"), i * 60)); pint(null);
+    pint(null);
     const s = document.querySelector('#saBan [data-w="' + w + '"]'); s.textContent = w; s.classList.add("ok"); document.querySelector('.sa-lw [data-l="' + w + '"]').classList.add("ok");
     $("saGlo").innerHTML = '¡Muy bien! <b>' + esc(w.toLowerCase()) + '</b> = ' + esc(pp[1]) + '.' + (n < W.length ? ' Te faltan ' + (W.length - n) + '.' : ' ¡Las encontraste todas!');
     if (n === W.length) listo(1); };
@@ -2056,6 +2063,37 @@ function exSopa() {
     if (a.mov) { ini = null; probar(a, p); return; }
     if (!ini) { ini = p; pint([p]); sonido("click"); } else if (ini.r === p.r && ini.c === p.c) { ini = null; pint(null); } else { const q = ini; ini = null; probar(q, p); } });
 }
+</script>
+<script>/* ARMA_FRASE (1 dic 2026) */
+(function () {
+  const AF_AUDIO = "https://inglesgamer.github.io/app/audios/", C = {"arma": ["Hablo francés.", "I speak French", ["Spanish", "am"], "cool"], "oye": ["My name is Kenji. I'm from Japan.", "Me llamo Kenji. Soy de Japón.", ["China", "you"]]};
+  const slug = t => String(t).toLowerCase().replace(/['’…]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const limpia = t => String(t).replace(/[.,!?¿¡]/g, "").trim();
+  function suena(t, lento) { try { try { AUD && AUD.pause(); } catch (e) {} const a = new Audio(AF_AUDIO + slug(t) + ".mp3"); a.playbackRate = lento ? .6 : 1; try { a.preservesPitch = !!lento; } catch (e) {} AUD = a; a.play().catch(() => {}); } catch (e) {} }
+  /* quitar el mini diálogo */
+  for (let i = PLAN.length - 1; i >= 0; i--) if (PLAN[i].t === "dialogo") PLAN.splice(i, 1);
+  /* sopa de 4 palabras */
+  if (C.sopa) { const k = PLAN.findIndex(p => p.t === "sopa"); if (k > -1) { PLAN[k].pal = C.sopa; PLAN[k].n = 7; } else PLAN.splice(Math.max(1, PLAN.length - 1), 0, { t:"sopa", n:7, pal:C.sopa }); }
+  else { const k = PLAN.findIndex(p => p.t === "sopa"); if (k > -1 && PLAN[k].pal.length > 4) { PLAN[k].pal = PLAN[k].pal.slice(0, 4); PLAN[k].n = 7; } }
+  /* las dos de armar */
+  PLAN.splice(Math.round(PLAN.length * .42), 0, { t:"arma", es:C.arma[0], en:C.arma[1], extra:C.arma[2], pj:C.arma[3] });
+  PLAN.splice(Math.round(PLAN.length * .74), 0, { t:"oyearma", en:limpia(C.oye[0]), dicho:C.oye[0], es:C.oye[1], extra:C.oye[2] });
+  function armar(oye) {
+    let puestos = []; const meta = limpia(oye ? P.dicho : P.en), W = mezcla(meta.split(" ").concat(P.extra));
+    const cab = oye
+      ? '<p class="u-t">Escucha y arma la frase</p><div class="af-top"><button type="button" class="u-bigb" id="afAu" aria-label="Escuchar">' + AUG + '</button><button type="button" class="u-bigb lento" id="afLe" aria-label="Escuchar lento">' + LENTO + '</button></div>'
+      : '<p class="u-t">Arma la frase en inglés</p><div class="u-hab">' + PJ(P.pj || "pienso") + '<div class="u-glo"><b>' + esc(P.es) + '</b><span class="af-es">¿Cómo se dice en inglés?</span></div></div>';
+    pantalla(cab + '<div class="u-lin af-lin" id="afLin"></div><div class="u-ban af-ban" id="afBan">' + W.map((w, i) => '<button type="button" class="u-ch" data-i="' + i + '">' + esc(w) + '</button>').join("") + '</div>',
+      () => { const ok = puestos.map(i => W[i]).join(" ").toLowerCase() === meta.toLowerCase(); setTimeout(() => suena(oye ? P.dicho : P.en + "."), 150); return [ok, (oye ? P.dicho : P.en + ".") + " = " + (oye ? P.es : P.es), " "]; });
+    const pint = () => { $("afLin").innerHTML = puestos.map((i, q) => '<button type="button" class="u-ch" data-q="' + q + '">' + esc(W[i]) + '</button>').join("");
+      $("afLin").querySelectorAll(".u-ch").forEach(b => b.addEventListener("click", () => { puestos.splice(+b.dataset.q, 1); pint(); }));
+      $("afBan").querySelectorAll(".u-ch").forEach(b => b.classList.toggle("ida", puestos.indexOf(+b.dataset.i) > -1)); listo(puestos.length > 0, 1); };
+    $("afBan").querySelectorAll(".u-ch").forEach(b => b.addEventListener("click", () => { puestos.push(+b.dataset.i); sonido("click"); pint(); }));
+    if (oye) { on("afAu", () => suena(P.dicho)); on("afLe", () => suena(P.dicho, true)); tVoz(() => suena(P.dicho), 400); }
+  }
+  const _p = pintar;
+  pintar = function () { const Q = PLAN[pos]; if (Q && (Q.t === "arma" || Q.t === "oyearma")) { P = Q; return armar(Q.t === "oyearma"); } return _p.apply(this, arguments); };
+})();
 </script>
 <script>
 /* ===== CALLAR: al pasar de ejercicio, terminar o salir, se corta el audio que esté sonando (y los audios que iban a sonar con retraso) ===== */
