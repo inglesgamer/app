@@ -862,7 +862,7 @@ const AURA_NIVEL_ANT = 30;               // Aura con 3 estrellas (nunca se cobra
 const DIAGNOSTICO = false;
 const APRENDE = false;               // false = con los 3 corazones
 const AUTO = true;                   // true = sin botón Comprobar: al responder se revisa sola
-const AUDIO_URL = "https://inglesgamer.github.io/app/audios/";   // audios con voz natural (Fenrir, inglés de EE. UU.) en tu GitHub
+const AUDIO_URL = "https://inglesgamer.github.io/app/audios/v2/"   /* VOZ_V2 (1 dic): prueba de audio limpio en Android */;   // audios con voz natural (Fenrir, inglés de EE. UU.) en tu GitHub
 const RUTAS = [""];
 const EXTS = ["mp3"];
 const AUDIO_CARPETA = AUDIO_URL;
@@ -1073,9 +1073,10 @@ function oir(f, texto, rate) {
   try { UNA.pause(); if (usoVoz && "speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
   const o = f ? prep(f) : null; if (!o || o.fallo) { if (texto) vozTTS(texto, rate); return; }
   AUD = UNA; UNA_T = o;
-  UNA.onerror = () => { if (UNA_T === o && UNA.src.indexOf("data:") !== 0) { o.fallo = true; vozTTS(texto, rate); } };
+  UNA.onerror = () => { if (UNA_T === o && o.url.indexOf("/audios/v2/") > 0) { o.url = o.url.replace("/audios/v2/", "/audios/"); try { UNA.src = o.url; const q = UNA.play(); if (q && q.catch) q.catch(() => {}); } catch (e) {} return; }   /* VOZ_V2: si falta en v2, usa el de siempre */
+    if (UNA_T === o && UNA.src.indexOf("data:") !== 0) { o.fallo = true; vozTTS(texto, rate); } };
   try { UNA.muted = false; if (UNA.src !== o.url) UNA.src = o.url; else { try { UNA.currentTime = 0; } catch (e) {} }
-    try { UNA.preservesPitch = true; UNA.webkitPreservesPitch = true; } catch (e) {}
+    try { const pp = (rate || 1) !== 1; UNA.preservesPitch = pp; UNA.webkitPreservesPitch = pp; } catch (e) {}   /* VOZ_V2: a velocidad normal no procesar el audio */
     UNA.defaultPlaybackRate = rate || 1; UNA.playbackRate = rate || 1;
     const p = UNA.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
 }
