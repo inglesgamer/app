@@ -846,7 +846,22 @@ body.auto .u-btn:disabled{visibility:hidden}
 .salto-go{width:100%;height:60px;margin-top:16px;border:0;border-radius:18px;background:#F5C542;color:#2A1A00;font:900 18px Nunito,sans-serif;border-bottom:5px solid #B8860B;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
 .salto-no{width:100%;height:48px;margin-top:8px;border:0;background:none;color:var(--mu,#9AA3B2);font:800 16px Nunito,sans-serif;cursor:pointer}
 </style>
-</head>
+<style>/* HABLAR_EN_NIVEL */
+.di-glo{flex:1}.di-glo .en{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;line-height:1.25}
+.di-glo .es{display:block;margin-top:4px;font-size:15px;font-weight:700;color:var(--mu)}
+.di-mic{display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0 12px}
+.di-mic button{width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;background:var(--hi);color:var(--on-hi);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(128,128,128,.35);touch-action:manipulation}
+.di-mic button:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(128,128,128,.35)}
+.di-mic button.on{background:#FF5A6A;color:#fff;animation:diLat 1s ease-in-out infinite}
+.di-mic button:disabled{opacity:.35}
+.di-mic small{font-size:14px;font-weight:800;color:var(--mu)}
+@keyframes diLat{0%,100%{box-shadow:0 0 0 0 rgba(255,90,106,.55)}50%{box-shadow:0 0 0 16px rgba(255,90,106,0)}}
+.di-ent{min-height:64px;padding:12px 14px;border-radius:16px;border:2px solid var(--bd);background:var(--card);font-size:19px;font-weight:800;line-height:1.5;text-align:center}
+.di-ent small{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--mu)}
+.di-ent .b{color:var(--ok)}.di-ent .m{color:var(--mal);text-decoration:line-through}.di-ent .f{color:var(--gold);border-bottom:2px dashed var(--gold)}
+.di-no{display:block;margin:10px auto 0;background:none;border:0;color:var(--mu);font:800 14.5px Nunito,sans-serif;text-decoration:underline;cursor:pointer}
+.di-yo{display:block;width:100%;height:54px;margin-top:10px;border-radius:16px;border:2px solid var(--bd);background:var(--card);font:900 16px Nunito,sans-serif;cursor:pointer}
+</style></head>
 <body>
 <div class="app" id="app">
   <div class="top mock">
@@ -1066,12 +1081,13 @@ const UNA = new Audio(); UNA.preload = "auto"; try { UNA.setAttribute("playsinli
 let UNA_T = null;
 function prep(f) { if (!f) return null; if (CACHE[f]) return CACHE[f]; const o = { f, url:AUDIO_DATA[f] || (AUDIO_CARPETA + (/\.(mp3|m4a|ogg|wav)$/i.test(f) ? f : f + ".mp3")), fallo:false }; CACHE[f] = o; return o; }
 function oir(f, texto, rate) {
+  /* VOZ_NORMAL (1 dic) */ if (!rate || rate >= .75) rate = 1;
   try { UNA.pause(); if (usoVoz && "speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
   const o = f ? prep(f) : null; if (!o || o.fallo) { if (texto) vozTTS(texto, rate); return; }
   AUD = UNA; UNA_T = o;
   UNA.onerror = () => { if (UNA_T === o && UNA.src.indexOf("data:") !== 0) { o.fallo = true; vozTTS(texto, rate); } };
   try { UNA.muted = false; if (UNA.src !== o.url) UNA.src = o.url; else { try { UNA.currentTime = 0; } catch (e) {} }
-    try { UNA.preservesPitch = true; UNA.webkitPreservesPitch = true; } catch (e) {}
+    try { const pp = rate !== 1; UNA.preservesPitch = pp; UNA.webkitPreservesPitch = pp; } catch (e) {}
     UNA.defaultPlaybackRate = rate || 1; UNA.playbackRate = rate || 1;
     const p = UNA.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
 }
@@ -1902,6 +1918,73 @@ document.title = NIVEL.nombre + " · InglésGamer";
 Racha.iniciar(document.querySelector(".top"));
 pantallaIntro("Presentaciones", "Escucha c\u00f3mo se presentan, de d\u00f3nde son y c\u00f3mo saludan.", "Empezar", PJ("saludo"), empezar);
 
+</script>
+<script>/* HABLAR_EN_NIVEL (1 dic 2026) */
+(function () {
+  const DI_AUDIO = "https://inglesgamer.github.io/app/audios/";
+  const DI = [[5, "radio", "I am from Mexico.", ["Hello, my name is Anna.", "Hola, me llamo Anna.", "saludo"]], [11, "habla", "Nice to meet you, Anna.", ["Nice to meet you.", "Mucho gusto.", "afirma"]]];
+  /* mete los ejercicios de hablar después de su ejercicio ancla (de atrás para adelante para no correr los números) */
+  DI.slice().sort((a, b) => b[0] - a[0]).forEach(([i, t, en, f]) => {
+    let k = PLAN.findIndex((p, j) => p.t === t && (p.en === en) && Math.abs(j - i) <= 3); if (k < 0) k = Math.min(i, PLAN.length - 1);
+    PLAN.splice(k + 1, 0, { t:"di", en:f[0], es:f[1], pj:f[2] });
+  });
+  const NUM = { "1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","13":"thirteen","14":"fourteen","15":"fifteen","16":"sixteen","17":"seventeen","18":"eighteen","19":"nineteen","20":"twenty" };
+  const pal = t => String(t).toLowerCase().replace(/[’']/g, "'").replace(/\bi'm\b/g, "i am").replace(/\bit's\b/g, "it is").replace(/\bdon't\b/g, "do not").replace(/\bwhat's\b/g, "what is")
+    .replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).map(w => NUM[w] || w).map(w => ({ anna:"anna", ana:"ana", okay:"ok", thank:"thanks", mom:"mother" }[w] || w));
+  function comp(dicho, meta) { const a = pal(dicho), b = pal(meta), n = a.length, m = b.length, T = Array.from({ length:n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = a[i] === b[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+    const okA = new Array(n).fill(false), okB = new Array(m).fill(false); let i = 0, j = 0;
+    while (i < n && j < m) { if (a[i] === b[j]) { okA[i] = okB[j] = true; i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++; }
+    return { a, b, okA, okB, nota: m ? T[0][0] / m : 0 }; }
+  const PASA = r => r.b.length <= 3 ? r.nota >= .99 : r.nota >= .75;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const MIC = '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"></path></svg>';
+  const dslug = t => String(t).toLowerCase().replace(/['’…]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  function diOir(t, lento) { try { if (typeof callar === "function") { try { AUD && AUD.pause(); } catch (e) {} } const a = new Audio(DI_AUDIO + dslug(t) + ".mp3"); a.playbackRate = lento ? .6 : 1; try { a.preservesPitch = !!lento; } catch (e) {} AUD = a; a.play().catch(() => {}); } catch (e) {} }
+  let REC = null, oyendo = false;
+  window.exDi = function () {
+    let intentos = 0, paso = false, salto = false;
+    pantalla('<span class="u-nuevo">' + MIC.replace(/46/g, "14") + 'HABLA</span><p class="u-t">Dilo en voz alta</p>' +
+      '<div class="u-hab">' + PJ(P.pj || "saludo") + '<div class="u-glo di-glo"><span class="en"><button type="button" class="u-au" id="diAu" aria-label="Escuchar">' + AU + '</button>' + esc(P.en) + '</span><span class="es">' + esc(P.es) + '</span></div></div>' +
+      '<div class="di-mic"><button type="button" id="diMic" aria-label="Hablar">' + MIC + '</button><small id="diMt">' + (SR ? "Toca y di la frase" : "Repite la frase en voz alta") + '</small></div>' +
+      '<div class="di-ent" id="diEnt"><small>ENTENDÍ</small><span style="color:var(--mu)">…</span></div>' +
+      (SR ? '<button type="button" class="di-no" id="diNo">No puedo hablar ahora</button>' : '<button type="button" class="di-yo" id="diYo">Lo dije en voz alta</button>'),
+      () => [true, (paso ? "" : "La practicamos otra vez más adelante. ") + P.en + " = " + P.es, " "]);
+    const fin = ok => { paso = ok; salto = !ok; const m = $("diMic"); if (m) m.disabled = true; listo(1); };
+    on("diAu", () => diOir(P.en)); tVoz(() => diOir(P.en), 350);
+    on("diNo", () => { try { REC && REC.abort(); } catch (e) {} fin(false); });
+    on("diYo", () => fin(true));
+    on("diMic", () => {
+      if (!SR) return;
+      if (oyendo) { try { REC.stop(); } catch (e) {} return; }
+      try { AUD && AUD.pause(); } catch (e) {}
+      const b = $("diMic"); b.classList.add("on"); $("diMt").textContent = "Te escucho… toca para terminar";
+      $("diEnt").innerHTML = '<small>ESCUCHANDO…</small>';
+      let mejor = "";
+      try {
+        REC = new SR(); REC.lang = "en-US"; REC.interimResults = true; REC.maxAlternatives = 3; REC.continuous = false;
+        const tope = setTimeout(() => { try { REC.stop(); } catch (e) {} }, 7000);
+        REC.onresult = e => { const r = e.results[e.results.length - 1], alt = []; for (let k = 0; k < r.length; k++) alt.push(r[k].transcript);
+          mejor = alt.sort((x, y) => comp(y, P.en).nota - comp(x, P.en).nota)[0] || mejor; const v = $("diEnt"); if (v) v.innerHTML = '<small>ESCUCHANDO…</small>' + esc(mejor); };
+        const cerrar = err => { clearTimeout(tope); if (!oyendo) return; oyendo = false; const bb = $("diMic"); if (!bb) return; bb.classList.remove("on"); $("diMt").textContent = "Toca y di la frase";
+          if (err === "not-allowed" || err === "service-not-allowed") { $("diEnt").innerHTML = '<small>ENTENDÍ</small><span style="color:var(--mal)">Sin permiso del micrófono.</span>'; $("diNo").textContent = "Seguir sin hablar"; return; }
+          if (!mejor) { $("diEnt").innerHTML = '<small>ENTENDÍ</small><span style="color:var(--mu)">No te escuché. Habla más cerca.</span>'; return; }
+          const r = comp(mejor, P.en), ok = PASA(r); intentos++;
+          $("diEnt").innerHTML = '<small>ENTENDÍ</small>' + r.a.map((w, i) => '<span class="' + (r.okA[i] ? "b" : "m") + '">' + esc(w) + '</span>').join(" ") +
+            (ok ? "" : '<small style="margin-top:6px">TE FALTÓ</small>' + r.b.map((w, i) => r.okB[i] ? esc(w) : '<span class="f">' + esc(w) + '</span>').join(" "));
+          if (ok) return fin(true);
+          sonido("mal");
+          if (intentos >= 3) { fin(false); return; }
+          $("diMt").textContent = "Casi. Inténtalo otra vez (" + (3 - intentos) + ")"; };
+        REC.onerror = e => cerrar(e.error); REC.onend = () => cerrar("");
+        oyendo = true; REC.start();
+      } catch (e) { oyendo = false; b.classList.remove("on"); }
+    });
+  };
+  const _p = pintar;
+  pintar = function () { const Q = PLAN[pos]; if (Q && Q.t === "di") { try { if (typeof callar === "function") callar(); } catch (e) {} P = Q; return exDi(); } return _p.apply(this, arguments); };
+  const _textoDe = typeof textoDe === "function" ? textoDe : null;
+})();
 </script>
 <script>
 /* ===== CALLAR: al pasar de ejercicio, terminar o salir, se corta el audio que esté sonando (y los audios que iban a sonar con retraso) ===== */
