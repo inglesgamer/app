@@ -1070,13 +1070,14 @@ const UNA = new Audio(); UNA.preload = "auto"; try { UNA.setAttribute("playsinli
 let UNA_T = null;
 function prep(f) { if (!f) return null; if (CACHE[f]) return CACHE[f]; const o = { f, url:AUDIO_DATA[f] || (AUDIO_CARPETA + (/\.(mp3|m4a|ogg|wav)$/i.test(f) ? f : f + ".mp3")), fallo:false }; CACHE[f] = o; return o; }
 function oir(f, texto, rate) {
+  /* VOZ_NORMAL (1 dic) */ if (!rate || rate >= .75) rate = 1;
   try { UNA.pause(); if (usoVoz && "speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
   const o = f ? prep(f) : null; if (!o || o.fallo) { if (texto) vozTTS(texto, rate); return; }
   AUD = UNA; UNA_T = o;
   UNA.onerror = () => { if (UNA_T === o && o.url.indexOf("/audios/v2/") > 0) { o.url = o.url.replace("/audios/v2/", "/audios/"); try { UNA.src = o.url; const q = UNA.play(); if (q && q.catch) q.catch(() => {}); } catch (e) {} return; }   /* VOZ_V2: si falta en v2, usa el de siempre */
     if (UNA_T === o && UNA.src.indexOf("data:") !== 0) { o.fallo = true; vozTTS(texto, rate); } };
   try { UNA.muted = false; if (UNA.src !== o.url) UNA.src = o.url; else { try { UNA.currentTime = 0; } catch (e) {} }
-    try { const pp = (rate || 1) !== 1; UNA.preservesPitch = pp; UNA.webkitPreservesPitch = pp; } catch (e) {}   /* VOZ_V2: a velocidad normal no procesar el audio */
+    try { const pp = rate !== 1; UNA.preservesPitch = pp; UNA.webkitPreservesPitch = pp; } catch (e) {}
     UNA.defaultPlaybackRate = rate || 1; UNA.playbackRate = rate || 1;
     const p = UNA.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
 }
